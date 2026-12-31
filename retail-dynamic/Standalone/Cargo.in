@@ -1,0 +1,26 @@
+[package]
+name = "gt99-rims"
+edition = "2024"
+version = "0.2.0-rc.1"
+publish = false
+[workspace]
+[lib]
+name = "rims03"
+path = "render.rs"
+crate-type = ["cdylib"]
+[[bin]]
+name = "rims"
+path = "compiler.rs"
+[dependencies]
+title-gt3 = {path="@REF@/content/titles/gt3"}
+title-gt4 = {path="@REF@/content/titles/gt4"}
+ovol = {path="@REF@/content/ovol"}
+cardb = {path="@REF@/systems/physics/profiles/classic/cardb"}
+serde_json = "=1.0.151"
+flate2 = "=1.1.11"
+block_compression = {version="=0.11.0", default-features=false,features=["bc15","bc7"]}
+[profile.release]
+opt-level = 2
+[profile.release.package.gt99-rims]
+opt-level = 3
+

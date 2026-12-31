@@ -1,0 +1,35 @@
+{
+  "format": "gt99-manager/package-1",
+  "id": "gt99.manager.rims",
+  "version": "0.2.0-rc.1",
+  "kind": "managed-logic",
+  "category": "cosmetic",
+  "managerApi": 1,
+  "name": "GT Auto Rims",
+  "description": "Use matching GT3 and GT4 showroom wheels and tyres. Race models fill in when needed. GT1 and GT2 keep their original wheel faces.",
+  "target": "windows-0.9.3",
+  "recipe": "wheel-shop/3",
+  "provides": [
+    "gtauto.rims/3"
+  ],
+  "requires": [
+    {
+      "capability": "content.gt2/1",
+      "reason": "GT Auto needs the GT2 parts shop."
+    }
+  ],
+  "conflicts": [],
+  "actions": [
+    {
+      "type": "initialize",
+      "resource": "designs",
+      "mode": "on-enable"
+    },
+    {
+      "type": "refresh",
+      "resource": "designs",
+      "when": "stale"
+    }
+  ],
+  "usage": "GT Auto → Tires & Wheels → Wheels. Each set costs 2,000 Cr. Original is free."
+}
