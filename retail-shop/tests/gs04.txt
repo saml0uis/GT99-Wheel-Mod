@@ -1,0 +1,66 @@
+expect credits 8000
+expect cars 2
+garage get-in
+wait 0.3
+wait 1
+move 1650 500
+wait 0.15
+click
+wait 1
+move 1300 700
+wait 0.1
+click
+wait 0.6
+move 1140 460
+wait 0.1
+click
+wait 1
+shot first
+wait 0.6
+shot twin
+padset -
+wait 0.2
+padstate lb 0.06
+wait 0.18
+shot gt4-focus
+wait 0.65
+shot gt4
+padstate lb 0.06
+wait 0.18
+shot gt3-focus
+wait 0.65
+shot gt3
+padstate x 0.06
+wait 0.18
+shot sources-focus
+wait 0.65
+shot sources
+padstate right 0.07
+wait 0.14
+padstate a 0.06
+wait 0.18
+shot sets-focus
+wait 0.65
+shot sets
+padstate right 0.06
+wait 0.18
+shot set2-focus
+wait 0.65
+shot set2
+padstate right 0.06
+wait 0.18
+shot set3-focus
+wait 0.65
+shot set3
+padstate a 0.06
+wait 0.18
+shot ask-focus
+wait 0.65
+shot ask
+padstate a 0.06
+wait 0.18
+shot paid-focus
+wait 0.65
+shot paid
+expect credits 6000
+expect cars 2

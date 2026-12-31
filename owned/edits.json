@@ -1,0 +1,407 @@
+{
+  "systems/game/src/garage/mod.rs": [
+    [
+      "pub mod wheels;",
+      "pub mod wheels;\npub mod owner;",
+      1
+    ],
+    [
+      "pub struct OwnedCar {",
+      "pub struct OwnedCar {\n    /// In-file identity. 0 only before enrolment. Never a garage index.\n    pub wheel_uid:u64,\n    pub wheel_design:Option<String>,",
+      1
+    ],
+    [
+      "            id: id.to_string(),",
+      "            wheel_uid:0,wheel_design:None,\n            id: id.to_string(),",
+      1
+    ],
+    [
+      "                    setup: id.starts_with",
+      "                    wheel_uid:0,wheel_design:None,\n                    setup: id.starts_with",
+      1
+    ],
+    [
+      "pub struct Garage {",
+      "pub struct Garage {\n    pub wheel_profile:[u8;16],\n    pub wheel_last:u64,",
+      1
+    ],
+    [
+      "            let mut car = car.clone();",
+      "            let mut car = car.clone();\n            car.wheel_uid=0;car.wheel_design=None;",
+      1
+    ],
+    [
+      "                wheel: c.wheel(),",
+      "                wheel: c.visual_wheel(),",
+      1
+    ]
+  ],
+  "systems/game/src/garage/file.rs": [
+    [
+      "pub const VERSION: u16 = 17;",
+      "const VERSION_REVS:u16=17;\npub const VERSION: u16 = 18;",
+      1
+    ],
+    [
+      "&& version < VERSION) {",
+      "&& version < VERSION_REVS) {",
+      1
+    ],
+    [
+      "        version = VERSION;\n    }\n    bytes::seal",
+      "        version = VERSION_REVS;\n    }\n    if enrolled {version=VERSION;}\n    bytes::seal",
+      1
+    ],
+    [
+      "    d.extend_from_slice(&cur.to_le_bytes());",
+      "    d.extend_from_slice(&cur.to_le_bytes());\n    let enrolled=g.wheel_profile!=[0;16];\n    if enrolled { d.extend(g.wheel_profile);d.extend(g.wheel_last.to_le_bytes()); }",
+      1
+    ],
+    [
+      "        d.push(c.came.code());",
+      "        d.push(c.came.code());\n        if enrolled { d.extend(c.wheel_uid.to_le_bytes());put_text(&mut d,c.wheel_design.as_deref().unwrap_or(\"\")); }",
+      1
+    ],
+    [
+      "    let cur = i32::from_le_bytes(r.arr()?);",
+      "    let cur = i32::from_le_bytes(r.arr()?);\n    let mut identities=std::collections::BTreeSet::new();\n    let (wheel_profile,wheel_last)=if version==VERSION {\n        let profile=r.arr::<16>()?;\n        if profile==[0;16]{return Err(\"Invalid wheel profile\".into())}\n        (profile,u64::from_le_bytes(r.arr()?))\n    }else{([0;16],0)};",
+      1
+    ],
+    [
+      "        cars.push(OwnedCar {\n            id,",
+      "        let (wheel_uid,wheel_design)=if version==VERSION {\n            let uid=u64::from_le_bytes(r.arr()?);\n            let key=r.text()?;\n            if uid>wheel_last || (uid!=0 && !identities.insert(uid)) || (!key.is_empty() && (uid==0 || !super::owner::valid(&key))) {\n                return Err(\"Invalid or duplicate wheel identity\".into());\n            }\n            (uid,(!key.is_empty()).then_some(key))\n        }else{(0,None)};\n        cars.push(OwnedCar {\n            wheel_uid,wheel_design,\n            id,",
+      1
+    ],
+    [
+      "    Ok(Garage {",
+      "    Ok(Garage {\n        wheel_profile,wheel_last,",
+      1
+    ],
+    [
+      "u16 version (1 to 17)",
+      "u16 version (1 to 18)",
+      1
+    ],
+    [
+      "//! `GARG` (always):",
+      "//! Wheel lab v18 inserts a 16-byte profile and last u64 serial after current, then\n//! an independent u64 serial and text design key after each car's source byte.\n//! `GARG` (always):",
+      1
+    ]
+  ],
+  "systems/game/Cargo.toml": [
+    [
+      "[dependencies]",
+      "[dependencies]\ngetrandom=\"=0.4.3\"",
+      1
+    ]
+  ],
+  "systems/draw/src/convert/rims.rs": [
+    [
+      "    pub aliases: String,",
+      "    pub aliases: String,\n    pub key:String,",
+      1
+    ],
+    [
+      "aliases: String::new(),",
+      "aliases: String::new(),key:String::new(),",
+      3
+    ],
+    [
+      "digest: [u8; 32], entry: Entry| {",
+      "digest: [u8; 32], mut entry: Entry| {\n            let hash=digest.iter().map(|n|format!(\"{n:02x}\")).collect::<String>();\n            entry.key=format!(\"w1/{title}/{group}/{hash}/{}\",entry.code);",
+      1
+    ],
+    [
+      "fn load_set(lib:",
+      "/// The numeric token is process-local. Only the content key travels with a car.\npub fn lookup(key:&str)->Option<u32>{\n    catalog().iter().position(|e|e.key==key).map(|i| FIRST+i as u32)\n}\npub fn entry(n:u32)->Option<&'static Entry>{catalog().get(n.checked_sub(FIRST)? as usize)}\npub fn preflight(n:u32)->Res<()>{\n    let e=entry(n).ok_or(\"Wheel unavailable\")?;\n    load_set(LIB.get().ok_or(\"Missing catalogue\")?,e,\"\").map(|_|())\n}\npub fn shown(n:u32)->bool{ STATUS.with_borrow(|(k,why)|*k==n && why.is_none()) }\n#[path=\"brake.rs\"] mod brake;\nfn load_set(lib:",
+      1
+    ],
+    [
+      "fn fit(r: &mut dyn Renderer, o: &Ovol, id: &str, variant: u32, e: &Entry) -> Res<DrawableCar> {",
+      "/// Item offsets are scoped to this draw, never the owned car's persisted identity.\n#[derive(Clone,Copy,Debug,PartialEq)]\npub struct Mounted{pub corner:usize,pub fixed:bool,pub radius:f64,pub width:f64}\npub fn fitted(r:&mut dyn Renderer,o:&Ovol,id:&str,opts:&mut CarOptions,token:u32)->Res<(DrawableCar,Vec<(usize,Mounted)>)>{\n    let e=entry(token).ok_or(\"No matching installed wheels\")?;\n    let variant=opts.variant;\n    let mut layers=Vec::new();",
+      1
+    ],
+    [
+      "return super::load_car(r, o, id, &options).map_err(|e| e.to_string());",
+      "return super::load_car(r,o,id,&options).map(|car|(car,layers)).map_err(|e|e.to_string());",
+      1
+    ],
+    [
+      "            if cv\n                .place(",
+      "            let mount=Mounted{corner:usize::from(j),fixed:false,radius:f64::from(radius),width:f64::from(width)};\n            let mut rotor;\n            let m=if idx==2 && e.title==4{\n                rotor=m.clone();\n                rotor.positions=ovol::models::records::mesh::Positions::F32(super::super::conv::positions(&m.positions));\n                let pad=brake::split(&mut rotor)?;\n                // Distinct mesh cache keys keep the two range sets independent.\n                let k=cv.place(&set.materials,(SPACE_BODY_WHEELS,p.mesh),&pad,&p,p.variant,None,&mut ready)\n                    .map_err(|e|e.to_string())?.ok_or(\"No stationary caliper\")?;\n                layers.push((k,Mounted{fixed:true,..mount}));\n                &rotor\n            }else{m};\n            if let Some(k)=cv\n                .place(",
+      1
+    ],
+    [
+      "                .is_some()\n            {\n                counts[idx] += 1;",
+      "            {\n                layers.push((k,mount));\n                counts[idx] += 1;",
+      1
+    ],
+    [
+      "    let opts = CarOptions {\n        variant,\n        hide: host\n            .visual\n            .body\n            .parts\n            .iter()\n            .filter(|p| role(&p.name))\n            .map(|p| p.name.clone())\n            .collect(),\n        ..Default::default()\n    };",
+      "    opts.hide=host.visual.body.parts.iter().filter(|p|role(&p.name)).map(|p|p.name.clone()).collect();",
+      1
+    ],
+    [
+      "    Ok(car)\n}\npub fn show",
+      "    for (k,_) in &mut layers{ *k+=base; }\n    Ok((car,layers))\n}\npub fn show",
+      1
+    ],
+    [
+      "    let result = fit(r, o, id, variant, e);",
+      "    let result=fitted(r,o,id,&mut CarOptions{variant,..Default::default()},token).map(|(car,_)|car);",
+      1
+    ],
+    [
+      "    cv.hub = hub;",
+      "    cv.isolate_hub=hub.is_some();\n    cv.hub = hub;",
+      1
+    ],
+    [
+      "    Set(Key),",
+      "    Set(Key, Option<Key>),",
+      1
+    ],
+    [
+      "source: Source::Set(k.clone()),",
+      "source: Source::Set(k.clone(), if title==4 { files.get(&format!(\"wheel/menu/{code}\")).cloned() } else { None }),",
+      1
+    ],
+    [
+      "    if let Source::Set(set) = &e.source {\n        let bytes = raw(o, set)?;",
+      "    // Metadata is a discovery hint. Authenticate the actual visual data on each\n    // load, including on checkout and on race entry, even with a warm index.\n    let check = |digest:[u8;32]| -> Res<()> {\n        let hex=digest.iter().map(|n|format!(\"{n:02x}\")).collect::<String>();\n        if e.key.split('/').nth(3)!=Some(hex.as_str()) {\n            return Err(\"Wheel changed. Refresh the catalogue.\".into());\n        }\n        Ok(())\n    };\n    if let Source::Set(set, menu) = &e.source {\n        let bytes = raw(o, set)?;\n        if e.title==4 {\n            let mut pair=bytes.clone();\n            pair.extend(raw(o,menu.as_ref().ok_or(\"Missing menu design\")?)?);\n            check(sha256(&pair))?;\n        } else {\n            check(sha256(&bytes))?;\n        }",
+      1
+    ],
+    [
+      "    Ok((\n        c,\n        read(o, name, Kind::TexSet, 0).map_err(|e| e.to_string())?,\n        hub,\n    ))",
+      "    let textures:TexSet=read(o,name,Kind::TexSet,0).map_err(|e|e.to_string())?;\n    if let Some(h)=&hub {\n        check(sha256(&h.rgba))?;\n    } else {\n        check(signature(&c,&textures).ok_or(\"Unverified donor geometry\")?)?;\n    }\n    Ok((c,textures,hub))",
+      1
+    ]
+  ],
+  "systems/game/src/snapshot.rs": [
+    [
+      "pub struct RaceKey {",
+      "pub struct RaceKey {\n    pub equipped:Option<String>,",
+      1
+    ],
+    [
+      "            let key = RaceKey {",
+      "            let key = RaceKey {\n                // Only the player's own DriveCurrent / garage entry supplies this field.\n                equipped:g.driving.and_then(|k|g.garage.cars.get(k))\n                    .filter(|c|s.draw.car_id.as_ref()==Some(c.body.as_ref().unwrap_or(&c.id)))\n                    .and_then(|c|c.wheel_design.clone()),",
+      1
+    ]
+  ],
+  "systems/game/src/race_draw.rs": [
+    [
+      "enum Role {",
+      "enum Role {\n    Fitted(draw::rims::Mounted),",
+      1
+    ],
+    [
+      "        wheel: Option<u32>,\n        problems:",
+      "        wheel: Option<u32>,\n        fitted:Option<&str>,\n        problems:",
+      1
+    ],
+    [
+      "                            d.wheel,\n                            &mut problems,",
+      "                            d.wheel,\n                            s.equipped.as_deref(),\n                            &mut problems,",
+      1
+    ],
+    [
+      "*seat, *variant, *wheel, &mut problems)",
+      "*seat, *variant, *wheel, None, &mut problems)",
+      1
+    ],
+    [
+      "        let opts = CarOptions {",
+      "        let mut opts = CarOptions {",
+      1
+    ],
+    [
+      "        let car = draw::load_car(r, o, id, &opts).map_err(|e| format!(\"{id}: {e}\"))?;",
+      "        let custom=fitted.and_then(|key|{\n            let trial=draw::rims::lookup(key).ok_or_else(||\"missing wheel source\".to_owned())\n                .and_then(|n| draw::rims::fitted(r,o,id,&mut opts,n));\n            match trial{\n                Ok(set)=>{eprintln!(\"MOUNT player {id} {key} layers={}\",set.1.len());Some(set)}\n                Err(why)=>{opts.hide.clear();problems.push(format!(\"{id}: original wheels ({why})\"));None}\n            }\n        });\n        let (car,mounts)=match custom{Some(set)=>set,None=>(draw::load_car(r,o,id,&opts).map_err(|e|format!(\"{id}: {e}\"))?,vec![])};",
+      1
+    ],
+    [
+      "        let garage = garage_tires(&car, &roles);",
+      "        for(k,m) in mounts{ roles[k]=Some(Role::Fitted(m)); }\n        let garage = garage_tires(&car, &roles);",
+      1
+    ],
+    [
+      "Some(Role::Wheel { .. } | Role::Own { .. } | Role::Shadow)",
+      "Some(Role::Fitted(_)|Role::Wheel { .. } | Role::Own { .. } | Role::Shadow)",
+      1
+    ],
+    [
+      "                Role::Own { wheel, level, own } => {",
+      "                Role::Fitted(m)=>{\n                    pick.level?;pick.wheels?;\n                    let k=m.corner;\n                    let mut pose=*c.wheels.get(k)?;\n                    if m.fixed {pose.spin=0.;}\n                    let shift=self.seat.as_ref().map_or([0.;3],|s|s.wheel[k]);\n                    let tire=race[k/2];\n                    let ratio=|v:f64| if v.is_finite() && v>0. {v}else{1.};\n                    let rad=ratio(tire.radius/m.radius);\n                    let scale=[ratio(tire.width/m.width),rad,rad];\n                    let (placed,_)=split(&own);\n                    let rest=wheel_rotation(&physics::WheelPose::default(),k);\n                    let rel=mul(&transpose(&rest),&placed);\n                    let rot=wheel_rotation(&pose,k);\n                    let scaled=core::array::from_fn(|a|core::array::from_fn(|b|rot[a][b]*scale[b]));\n                    let centre=core::array::from_fn(|a|pose.place[a]+shift[a]);\n                    if !mirror && std::env::var_os(\"WHEEL_TRACE\").is_some(){\n                        eprintln!(\"MOTION {k} fixed={} spin={} steer={} centre={centre:?} size={:.5}/{:.5}\",m.fixed,pose.spin,pose.steer,tire.radius,tire.width);\n                    }\n                    Some(mat4_mul(&body,&affine(&mul(&scaled,&rel),centre)))\n                }\n                Role::Own { wheel, level, own } => {",
+      1
+    ],
+    [
+      "                    field_cars.push(RaceCar { inset: hub_inset(*wheel), ..c });",
+      "                    if std::env::var_os(\"WHEEL_TRACE\").is_some() {\n                        eprintln!(\"FIELD {id} native={wheel:?} custom={}\", c.roles.iter().flatten().any(|r|matches!(r,Role::Fitted(_))));\n                    }\n                    field_cars.push(RaceCar { inset: hub_inset(*wheel), ..c });",
+      1
+    ]
+  ],
+  "systems/menu/src/gtauto/mod.rs": [
+    [
+      "pub struct Model {",
+      "pub struct Model {\n    pub owner:([u8;16],u64),\n    pub unresolved:bool,\n    pub native_shop:bool,\n    pub wheel_price:i64,",
+      1
+    ],
+    [
+      "Some(Sheet::Wheels(w)) if !self.model.wheels.is_empty()",
+      "Some(Sheet::Wheels(w))",
+      1
+    ]
+  ],
+  "systems/game/src/garage/gtauto.rs": [
+    [
+      "        wheel: c.wheel(),",
+      "        owner:(g.wheel_profile,c.wheel_uid),\n        native_shop:c.gt2_code().is_some(),\n        wheel_price:cardb::wheels::PRICE,\n        unresolved:c.wheel_design.is_some()&&c.visual_wheel().is_none(),\n        wheel: c.visual_wheel(),",
+      1
+    ],
+    [
+      "    let on = wheels::on_car(v.c);",
+      "    let on = v.c.wheel_design.as_ref().map(|key|{\n        draw::rims::lookup(key).and_then(draw::rims::entry).map(|e|(e.label.clone(),format!(\"GT{} / {}\",e.title,e.kind)))\n            .unwrap_or_else(||(\"Missing wheel\".into(),\"Original shown\".into()))\n    }).or_else(||wheels::on_car(v.c));",
+      1
+    ]
+  ],
+  "systems/game/src/lib.rs": [
+    [
+      "            Outcome::Run(k) => return self.machine_start(k, now),",
+      "            Outcome::Wheel(id)=>{\n                let message=match self.fit_order(id,now){ Ok(t)=>t,Err(e)=>{eprintln!(\"ORDER refused {e}\");e} };\n                self.menu.gtauto.order_result(message);\n                return\n            }\n            Outcome::Run(k) => return self.machine_start(k, now),",
+      1
+    ],
+    [
+      "    pub fn garage_changed(&mut self, save: bool, now: f64) {",
+      "    pub fn garage_changed(&mut self, save: bool, now: f64) {\n        self.garage.assign_wheel_ids();\n        if std::env::var_os(\"WHEEL_TRACE\").is_some() {\n            for (i,c) in self.garage.cars.iter().enumerate(){eprintln!(\"OWNER profile={:02x?} pos={i} current={} uid={} car={} native={:?} design={:?}\",self.garage.wheel_profile,self.garage.current==Some(i),c.wheel_uid,c.id,c.wheel(),c.wheel_design);}\n        }",
+      1
+    ],
+    [
+      "r.wheel = c.wheel();",
+      "r.wheel = c.visual_wheel();",
+      1
+    ],
+    [
+      "InputItem::Command(GameCommand::DriveCurrent(course)) => match self.garage.drive_request(&course) {\n                Ok(req) => {",
+      "InputItem::Command(GameCommand::DriveCurrent(course)) => match self.garage.drive_request(&course) {\n                Ok(mut req) => {\n                    // Lab control: exercise the normal grid path with identical AI bodies.\n                    if cfg!(debug_assertions) && std::env::var_os(\"WHEEL_CONTROL_GRID\").is_some()\n                        && std::env::args_os().any(|a|a==\"--headless\")\n                        && let Some(c)=self.garage.current_car() {\n                        req.mode=race::RaceMode::Single{laps:1,level:race::Level::Normal,seed:1};\n                        req.field=Some(vec![crate::mixed::Rival::car(&c.id,None);5]);\n                    }",
+      1
+    ]
+  ],
+  "systems/menu/src/gtauto/wheels.rs": [
+    [
+      "//! GT Auto wheel browser. This sheet never emits a purchase outcome.",
+      "//! GT Auto wheel orders. Selection alone cannot buy anything.\n#[path=\"order.rs\"] mod order;",
+      1
+    ],
+    [
+      "    waiting: bool,",
+      "    waiting: bool,\n    confirming:bool,\n    notice:String,\n    presented:std::sync::Arc<std::sync::atomic::AtomicBool>,",
+      1
+    ],
+    [
+      "    fn filter_wheels(&mut self) {",
+      "    fn filter_wheels(&mut self) {\n        self.reset_order();",
+      1
+    ],
+    [
+      "        self.sheet = Some(Sheet::Wheels(Place {\n            sel: on,\n            ..Default::default()\n        }));",
+      "        let on=if on==0 && !b.waiting { self.browser.rows.iter().position(|w|self.installed(w.id)).unwrap_or(0) }else{on};\n        self.sheet=Some(Sheet::Wheels(Place{sel:on,top:(on+1).saturating_sub(N),ask:None}));",
+      1
+    ],
+    [
+      "            w.sel = i.min",
+      "            if w.sel!=i{self.reset_order();}\n            w.sel = i.min",
+      1
+    ],
+    [
+      "            MenuAction::Back if self.browser.typing",
+      "            MenuAction::Back if self.browser.confirming=>self.browser.confirming=false,\n            MenuAction::Back if self.browser.typing",
+      1
+    ],
+    [
+      "MenuAction::Select | MenuAction::Start => self.browser.typing = false,",
+      "MenuAction::Select | MenuAction::Start => return self.order_action(),",
+      1
+    ],
+    [
+      "                if let Some(Hit::Wheel(i)) = over {",
+      "                if let Some(Hit::Wheel(i)) = over {\n                    if w.sel==i{return self.order_action();}",
+      1
+    ],
+    [
+      "        self.heading(p, Some(\"tires\"), \"Wheels\", \"Preview only\")?;",
+      "        let heading=if b.confirming{\"Confirm replacement\"}else if self.model.unresolved{\"Missing wheel / original shown\"}else if self.wheel_shown().is_some_and(|w|self.installed(w.id)){\"Installed\"}else{\"Preview\"};\n        self.heading(p, Some(\"tires\"), \"Wheels\", heading)?;",
+      1
+    ],
+    [
+      "        let note =\n            draw::rims::status(row.id).unwrap_or_else(|| \"Preview only. No credits spent.\".into());",
+      "        let note=self.order_note(row.id);",
+      1
+    ],
+    [
+      "(\"F\", \"Reset\", Some(MenuAction::ButtonY)),",
+      "(\"F\", if self.wheel_shown().is_some_and(|w|self.installed(w.id)&&w.id!=0){\"Stock\"}else{\"Fitted\"}, Some(MenuAction::ButtonY)),",
+      1
+    ],
+    [
+      "118., \"Reset\".into()",
+      "118., if self.wheel_shown().is_some_and(|w|self.installed(w.id)&&w.id!=0){\"Stock\".into()}else{\"Fitted\".into()}",
+      1
+    ],
+    [
+      "MenuAction::ButtonX => self.browser.typing = !self.browser.typing,",
+      "MenuAction::ButtonX => { self.browser.confirming=false; self.browser.typing = !self.browser.typing; },",
+      1
+    ],
+    [
+      "MenuAction::ButtonY => self.open_wheels(),",
+      "MenuAction::ButtonY => self.toggle_fitted(),",
+      1
+    ],
+    [
+      "                                self.open_wheels()",
+      "                                self.toggle_fitted()",
+      1
+    ]
+  ],
+  "systems/menu/src/dealers/mod.rs": [
+    [
+      "    pub fn shows(&self, id: Option<&str>) -> bool {",
+      "    pub fn has_trim(&self,id:&str,t:Trim)->bool{\n        self.car.as_ref().is_some_and(|(car,trim,_)|car==id && *trim==t)\n    }\n    pub fn shows(&self, id: Option<&str>) -> bool {",
+      1
+    ]
+  ],
+  "systems/menu/src/gtauto/draw.rs": [
+    [
+      "            panel.render(r, l, now)?;",
+      "            panel.render(r, l, now)?;\n            if let Some(w)=self.wheel_shown(){self.displayed(panel.has_trim(self.shown_car(),Trim{color:g.color,wheel:Some(w.id).filter(|n|*n!=0)}));}",
+      1
+    ]
+  ],
+  "systems/game/src/garage/careers.rs": [
+    [
+      "                saved::copy(&s, *n, to)?;",
+      "                if g.wheel_profile!=[0;16]{getrandom::fill(&mut g.wheel_profile).map_err(|_|\"Could not create independent profile\")?;}\n                saved::copy(&s, *n, to)?;",
+      1
+    ]
+  ],
+  "systems/draw/src/convert/conv.rs": [
+    [
+      "    pub(super) on_hub: bool,",
+      "    pub(super) on_hub: bool,\n    pub(super) isolate_hub:bool,",
+      1
+    ],
+    [
+      "            on_hub: false,",
+      "            on_hub: false,\n            isolate_hub:false,",
+      1
+    ]
+  ],
+  "systems/draw/src/convert/conv/material.rs": [
+    [
+      "            (Some(t), None) => self.texture(t, band)?,",
+      "            // A shop picture contributes the hub only. The borrowed GT2 tyre's\n            // inner strip otherwise samples paint from its carrier's body atlas.\n            (Some(_), None) if self.isolate_hub => Some(self.r.create_texture(\n                &engine_render::Image { width:1, height:1, rgba:vec![0,0,0,255] },false)?),\n            (Some(t), None) => self.texture(t, band)?,",
+      1
+    ]
+  ]
+}

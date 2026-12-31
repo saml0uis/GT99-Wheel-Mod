@@ -1,0 +1,36 @@
+# Retail 0.9.3 wheel proof • GT Auto to Trial Mountain
+
+Private test in a marked, independently writable clone. No assets, saved cars or executable are included here. Do not install this in a career. The harness runs the Windows retail game.exe with its own simulated display, test garage, input script and no recording. The executable and four staged content files are temporarily changed and restored. The optional side camera is a lab-only change to the retail chase heading and offsets. The retail renderer produced the PNGs directly.
+
+## What worked
+
+The GT2 Honda NSX Type R '92 (gt2-hnsrn) used a GT4 Nissan CALSONIC SKYLINE (JGTC) '00 (gt4-niss0112) set. It was selected in GT Auto under GT4 / Nissan, confirmed at 2,000 Cr., then driven in Go Race → Endurance → Trial Mountain 30 Laps with five rivals. The run covers the start of lap one. The installed 905 was screened out by the current UV bounds check. The Calsonic set passed the checks and has bright spokes and a distinctive blue centre.
+
+The two test cars start identical. The shop accepted a fit with 8,000 Cr. left, Original restored the factory wheels at the same balance, a second purchase left 6,000 Cr. and entering the second car showed Original fitted. This is a throwaway native test garage transaction only. Retail emits SaveBytes events. There is no durable ownership or recovery claim. The clean clone contained zero .gtls files after testing. All 1,267 checked files (game.exe and all files under content) matched the pristine clean copy byte for byte.
+
+Local captures under D:/Gt99/Wheel-Lab/Retail5, outside git
+
+| Run | Evidence |
+| --- | --- |
+| race-bcb08a5a9e | Final race.txt. original.png, model.png, fitted.png, round.png, pre.png, stationary.png at 0 mph, turn2.png at 27 mph. Front left at tick 814 steered -10.55 degrees and spun to 345.6 degrees. |
+| road-stock | Unmodified retail, same race inputs and ticks in stock.txt. Default camera and reduced display size. All six final modern car states, logged player front-left poses, tyre and hub measurements and centres matched the final run. |
+| race-85f270a5e7 | stick.txt with an earlier throttle application. turn2.png at 33 mph, -9.84 degrees steer, 83.8 degrees spin. |
+| race-affb71da0e and race-69c1beb642 | matched.txt with and without rim instances. Same two catalogue rows, thumbnails, textures, rotors, controller inputs, driver, camera and simulation. The initial factory frames matched pixel for pixel. The difference was confined to two wheel areas, 1,988 RGB pixels in model.png and 7,657 in speed.png. In these two runs the digital right key did not produce steering. stick.txt and race.txt use analogue input. |
+| race-f9de9b7402 | reset.txt. restored.png shows the native Original confirmation, boughtagain.png and twin.png show the second fit and separate car. |
+
+## How the proof works
+
+* Reuse the [catalogue](../retail-views/README.md) and its content guards. A local installed GT4 volume supplies actual Car and TexSet records. Only the host GT2 volume is mounted at race time. No titles are extracted wholesale. The two explicitly staged keys are the first choices on the GT4 tab for deterministic tests. The fit is derived from each car, never from a row number or an NSX-specific offset.
+* Race.asm retains the catalogue navigation and thumbnail substitution. Race.py marks exactly the two verified geometry rows at byte 504 of their label records. Only those extra rows can continue to the native transaction. The test word is a newly assigned independent shop address with stock spacing bits. The stock toast still describes the temporary address. This is unsuitable as a persistent identifier.
+* fitrace.rs checks the donor signature, per-corner origin, handedness, depth, material UVs and lip. Real GT4 source-4 Rim parts retain their mesh topology, with recipient-local scaling and a 1 mm face allowance. Each Calsonic rim has 66 vertices and 56 triangles. Transformed garage depth is 44.642 mm front and 46.678 mm rear before retail race scaling. The menu tile is separate. The on-car meshes use re-atlased low-resolution materials through the GT2 texture path. They do not reproduce all GT4 shading.
+* Race sizing differs from the menu. The last hub in each axle determines the garage reference plane and half-size. Reclassifying the inner lining also removed the only measured tread. The first lab run revealed detached wheels. We now keep the real NSX hubs last after checking for index references, and expose the original outside tread as the measuring shell. The inner lining is masked for the custom choice. Original wheel-centre records stay unchanged. Garage radii are 0.2998 and 0.3137 m, widths 0.2148 m, hub half-sizes 0.2249 and 0.2351 m and planes 0.0776 m. The race engine applies its normal setup spacing and tyre fit.
+* The donor's centre rotor is fitted in the same frame as the donor rim and turns with it. GT2 hub instances all spin. Separate donor caliper quads are deliberately excluded because they require an upright that steers without spinning. No brake physics, suspension, race grid or setup parameters beyond the native cosmetic wheel choice were edited.
+* Source references in OpenGTLegacy at dae546d are systems/game/src/race_draw.rs (hub_inset, garage_tires, RaceCar::load, scale_from), systems/draw/src/convert/car.rs and wheels.rs, systems/game/src/garage/wheels.rs and content/titles/gt2/src/draw/view.rs. Retail has a different fixed-point camera implementation. The exact-stock-only camera edit can be disabled with WHEEL_SIDE=0.
+
+## Maintainer replay
+
+Use only the previously provisioned Retail5 fixture with both markers, the matching local lab.txt, registry and verified banks. Rust 1.92 MSVC uses the same ovol, cardb and zstd dependencies as the catalogue, with fitrace.rs as the crate root. Assemble Race.asm with ml64 /c as Race.obj in the fixture. The reviewed object text, fitrace.exe and scripts are hash guarded. A toolchain change requires re-review. Keep script files LF. The harness also checks the original executable SHA-256 21b71d34a7c3946bec9318a795dd2dc41867dbc88dd95f6ed786e3b9b989a599. Inspect any stale lock or rollback directory manually before proceeding. Never run concurrent tests.
+
+Run Race.py from the fixture with the two full registry keys in order for gt4-niss0112 and gt4-ream0001. Use RIM_CHECK=race, stick, matched or reset. RIM_TEST=rotor-only is the matched negative control. verify.py accepts the two matched directories followed by the final and stock directories. It requires Pillow only for offline pixel comparisons. The executable's own headless input path was used throughout. Physical pad hardware, distant levels of detail, a same-model AI, a completed race and reboot persistence are untested.
+
+For a manager logic .gtmod, keep the per-car mesh and two-dimensional tile separate, bind a stable donor key to an owned car, generate visuals on demand and cache by installed content identity. Replace temporary shop codes and static staged car records with a reversible version-pinned runtime adapter. Add steer-only caliper poses, prove same-model AI isolation and stock fallbacks at all detail levels, then test durable identity and restoration with Events. No distributable patch is produced here.

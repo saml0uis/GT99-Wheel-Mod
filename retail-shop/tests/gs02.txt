@@ -1,0 +1,91 @@
+wait 1
+move 1650 500
+wait 0.15
+click
+wait 1
+move 1300 700
+wait 0.1
+click
+wait 0.6
+move 1140 460
+wait 0.1
+click
+wait 1
+shot first
+wait 0.6
+shot original
+padset -
+wait 0.2
+padstate lb 0.06
+wait 0.18
+shot gt4-focus
+wait 0.65
+shot gt4
+padstate lb 0.06
+wait 0.18
+shot gt3-focus
+wait 0.65
+shot gt3
+padstate right 0.06
+wait 0.18
+shot integra-focus
+wait 0.65
+shot integra
+padstate rb 0.06
+wait 0.18
+shot gt4back-focus
+wait 0.65
+shot gt4back
+padstate x 0.07
+wait 0.8
+shot makers
+padstate down 0.07
+wait 0.14
+padstate down 0.07
+wait 0.14
+padstate down 0.07
+wait 0.14
+padstate down 0.07
+wait 0.14
+padstate down 0.07
+wait 0.14
+padstate down 0.07
+wait 0.14
+padstate down 0.07
+wait 0.14
+padstate down 0.07
+wait 0.14
+padstate a 0.06
+wait 0.18
+shot group-focus
+wait 0.65
+shot group
+padstate down 0.07
+wait 0.14
+padstate right 0.07
+wait 0.14
+padstate right 0.07
+wait 0.14
+padstate right 0.07
+wait 0.14
+padstate right 0.07
+wait 0.14
+padstate right 0.07
+wait 0.14
+shot request
+wait 0.8
+shot peugeot
+padstate a 0.06
+wait 0.18
+shot ask-focus
+wait 0.65
+shot ask
+padstate a 0.06
+wait 0.18
+shot on-focus
+wait 0.65
+shot on
+expect credits 8000
+expect cars 2
+wait 0.7
+shot paid

@@ -1,0 +1,97 @@
+wait 1
+move 1650 500
+wait 0.15
+click
+wait 1
+move 1300 700
+wait 0.1
+click
+wait 0.6
+move 1140 460
+wait 0.1
+click
+wait 1
+shot first
+wait 0.6
+shot original
+padset -
+wait 0.2
+padstate lb 0.06
+wait 0.18
+shot model-focus
+wait 0.65
+shot model
+padstate a 0.06
+wait 0.18
+shot question-focus
+wait 0.65
+shot question
+padstate a 0.06
+wait 0.18
+shot answer-focus
+wait 0.65
+shot answer
+wait 1.68
+shot fitted
+expect credits 8000
+expect cars 2
+padstate rb 0.06
+wait 0.18
+shot stock-focus
+wait 0.65
+shot stock
+padstate a 0.06
+wait 0.18
+shot factory-focus
+wait 0.65
+shot factory
+padstate a 0.06
+wait 0.18
+shot restored-focus
+wait 0.65
+shot restored
+expect credits 8000
+padstate lb 0.06
+wait 0.18
+shot again-focus
+wait 0.65
+shot again
+padstate a 0.06
+wait 0.18
+shot askagain-focus
+wait 0.65
+shot askagain
+padstate a 0.06
+wait 0.18
+shot boughtagain-focus
+wait 0.65
+shot boughtagain
+padstate b 0.05
+wait 0.15
+shot leave
+wait 0.7
+shot cancelled
+expect credits 6000
+padstate b 0.05
+wait 0.55
+padstate b 0.05
+wait 0.55
+garage get-in
+expect cars 2
+wait 1
+move 1650 500
+wait 0.15
+click
+wait 1
+move 1300 700
+wait 0.1
+click
+wait 0.6
+move 1140 460
+wait 0.1
+click
+wait 1
+shot twin-load
+wait 0.6
+shot twin
+expect credits 6000

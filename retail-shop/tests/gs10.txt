@@ -1,0 +1,53 @@
+wait 0.8
+shot boot
+expect credits 8000
+expect cars 2
+expect current gt2-hnsrn
+wait 1
+move 790 620
+wait 0.18
+click
+wait 0.65
+shot go
+padset -
+wait 0.1
+move 680 750
+wait 0.13
+click
+wait 0.6
+shot endurance
+padstate a 0.07
+wait 0.55
+shot round
+padstate a 0.07
+wait 0.55
+shot pre
+padstate a 0.07
+wait 0.55
+shot go1
+padstate a 0.07
+wait 0.55
+shot go2
+wait 6.88
+shot lights
+wait 0.64
+shot grid
+wait 0.5
+shot stationary
+drive-key throttle down
+wait 0.84
+shot launch
+wait 0.28
+shot crawl
+wait 0.94
+shot speed
+padset lx=23900
+wait 0.23
+shot turn
+wait 0.25
+shot turn2
+wait 0.23
+shot turn3
+padset -
+wait 0.41
+shot exit

@@ -1,0 +1,185 @@
+wait 1
+move 1650 500
+wait 0.15
+click
+wait 1
+move 1300 700
+wait 0.1
+click
+wait 0.6
+move 1140 460
+wait 0.1
+click
+wait 1
+shot first
+wait 0.6
+shot original
+padset -
+wait 0.2
+padstate right 0.05
+wait 0.15
+shot request
+wait 0.7
+shot native
+wait 0.6
+shot native2
+wait 0.6
+shot native3
+padstate left 0.05
+wait 0.15
+shot firstrelease
+wait 0.7
+shot reset
+padstate rb 0.06
+wait 0.18
+shot gt1-focus
+wait 0.65
+shot gt1
+padstate right 0.06
+wait 0.18
+shot gt1next-focus
+wait 0.65
+shot gt1next
+padstate rb 0.06
+wait 0.18
+shot gt2-focus
+wait 0.65
+shot gt2
+padstate rb 0.06
+wait 0.18
+shot gt3-focus
+wait 0.65
+shot gt3
+padstate x 0.06
+wait 0.18
+shot gt3-makers-focus
+wait 0.65
+shot gt3-makers
+padstate right 0.06
+wait 0.18
+shot gt3-sets-focus
+wait 0.65
+shot gt3-sets
+padstate a 0.06
+wait 0.18
+shot gt3-model-focus
+wait 0.65
+shot gt3-model
+padstate right 0.06
+wait 0.18
+shot gt3-model2-focus
+wait 0.65
+shot gt3-model2
+padstate rb 0.06
+wait 0.18
+shot gt4-focus
+wait 0.65
+shot gt4
+padstate right 0.06
+wait 0.18
+shot mesh2-focus
+wait 0.65
+shot mesh2
+padstate a 0.06
+wait 0.18
+shot blocked-focus
+wait 0.65
+shot blocked
+padstate x 0.06
+wait 0.18
+shot gt4-makers-focus
+wait 0.65
+shot gt4-makers
+padstate right 0.06
+wait 0.18
+shot gt4-sets-focus
+wait 0.65
+shot gt4-sets
+padstate a 0.06
+wait 0.18
+shot gt4-model-focus
+wait 0.65
+shot gt4-model
+padstate x 0.06
+wait 0.18
+shot index-focus
+wait 0.65
+shot index
+padstate down 0.06
+wait 0.12
+padstate down 0.06
+wait 0.12
+padstate down 0.06
+wait 0.12
+padstate down 0.06
+wait 0.12
+padstate down 0.06
+wait 0.12
+padstate right 0.06
+wait 0.12
+padstate right 0.06
+wait 0.12
+padstate right 0.06
+wait 0.12
+padstate right 0.06
+wait 0.18
+shot honda-focus
+wait 0.65
+shot honda
+padstate a 0.06
+wait 0.18
+shot maker-filter-focus
+wait 0.65
+shot maker-filter
+padstate y 0.06
+wait 0.18
+shot letters-focus
+wait 0.65
+shot letters
+padstate right 0.06
+wait 0.18
+shot letter2-focus
+wait 0.65
+shot letter2
+padstate a 0.06
+wait 0.18
+shot results-focus
+wait 0.65
+shot results
+padstate b 0.06
+wait 0.18
+shot return-focus
+wait 0.65
+shot return
+padstate rb 0.06
+wait 0.35
+shot all-return
+padstate b 0.05
+wait 0.15
+shot leave
+wait 0.7
+shot cancelled
+expect credits 10000
+padstate b 0.05
+wait 0.55
+padstate b 0.05
+wait 0.55
+garage get-in
+expect cars 2
+wait 1
+move 1650 500
+wait 0.15
+click
+wait 1
+move 1300 700
+wait 0.1
+click
+wait 0.6
+move 1140 460
+wait 0.1
+click
+wait 1
+shot twin-load
+wait 0.6
+shot twin
+expect credits 10000

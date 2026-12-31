@@ -1,0 +1,101 @@
+wait 1
+move 1650 500
+wait 0.15
+click
+wait 1
+move 1300 700
+wait 0.1
+click
+wait 0.6
+move 1140 460
+wait 0.1
+click
+wait 1
+shot first
+wait 0.6
+shot original
+padset -
+wait 0.2
+padstate right 0.05
+wait 0.15
+shot request
+wait 0.7
+shot native
+wait 0.6
+shot native2
+wait 0.6
+shot native3
+padstate left 0.05
+wait 0.15
+shot firstrelease
+wait 0.7
+shot reset
+padstate rb 0.05
+wait 0.05
+padstate rb 0.05
+wait 0.05
+padstate rb 0.05
+wait 0.05
+padstate rb 0.05
+wait 0.05
+padstate rb 0.05
+wait 0.05
+padstate rb 0.05
+wait 0.05
+padstate rb 0.05
+wait 0.05
+padstate rb 0.05
+wait 0.05
+padstate rb 0.05
+wait 0.05
+shot lastmaker
+padstate rb 0.05
+wait 0.10
+shot end
+wait 0.7
+shot choice1
+padstate right 0.05
+wait 0.15
+shot second
+wait 0.7
+shot choice2
+padstate a 0.05
+wait 0.35
+shot blocked
+padstate lb 0.05
+wait 0.35
+shot makerback
+padstate rb 0.05
+wait 0.35
+shot makeragain
+wait 0.55
+shot group
+padstate b 0.05
+wait 0.15
+shot leave
+wait 0.7
+shot cancelled
+expect credits 10000
+padstate b 0.05
+wait 0.55
+padstate b 0.05
+wait 0.55
+garage get-in
+expect cars 2
+wait 1
+move 1650 500
+wait 0.15
+click
+wait 1
+move 1300 700
+wait 0.1
+click
+wait 0.6
+move 1140 460
+wait 0.1
+click
+wait 1
+shot twin-load
+wait 0.6
+shot twin
+expect credits 10000

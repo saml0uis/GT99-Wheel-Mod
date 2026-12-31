@@ -1,0 +1,56 @@
+wait 1
+move 1650 500
+wait 0.15
+click
+wait 1
+shot shop
+move 1300 700
+wait 0.1
+click
+wait 0.6
+shot tires
+move 1140 460
+wait 0.1
+click
+wait 1
+shot original
+key q
+wait 0.18
+key tab
+wait 0.1
+type prelude
+wait 0.2
+key enter
+wait 0.4
+shot load-prelude
+wait 0.7
+shot prelude
+key f
+wait 0.18
+key q
+wait 0.18
+key tab
+wait 0.1
+type bbs
+wait 0.2
+key enter
+wait 0.4
+shot load-bbs
+wait 0.7
+shot bbs
+key f
+wait 0.18
+key e
+wait 0.18
+key right
+wait 0.4
+shot load-gt2
+wait 0.7
+shot gt2
+
+key escape
+wait 0.5
+shot cancel
+expect credits 10000
+expect cars 1
+expect current gt3-am0006

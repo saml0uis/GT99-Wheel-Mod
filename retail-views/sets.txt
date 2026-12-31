@@ -1,0 +1,145 @@
+wait 1
+move 1650 500
+wait 0.15
+click
+wait 1
+move 1300 700
+wait 0.1
+click
+wait 0.6
+move 1140 460
+wait 0.1
+click
+wait 1
+shot first
+wait 0.6
+shot original
+padset -
+wait 0.2
+padstate lb 0.055
+wait 0.08
+padstate lb 0.055
+wait 0.08
+padstate x 0.055
+wait 0.08
+padstate down 0.055
+wait 0.08
+padstate down 0.055
+wait 0.08
+padstate down 0.055
+wait 0.08
+padstate down 0.055
+wait 0.08
+padstate down 0.055
+wait 0.08
+padstate down 0.055
+wait 0.08
+padstate down 0.055
+wait 0.08
+padstate down 0.055
+wait 0.08
+padstate right 0.055
+wait 0.08
+padstate right 0.06
+wait 0.18
+shot bbw-source-focus
+wait 0.65
+shot bbw-source
+padstate a 0.06
+wait 0.18
+shot bbw-focus
+wait 0.65
+shot bbw
+padstate right 0.06
+wait 0.18
+shot bbw-second-focus
+wait 0.65
+shot bbw-second
+padstate rb 0.055
+wait 0.08
+padstate x 0.055
+wait 0.08
+padstate down 0.055
+wait 0.08
+padstate down 0.055
+wait 0.08
+padstate down 0.055
+wait 0.08
+padstate down 0.055
+wait 0.08
+padstate down 0.055
+wait 0.08
+padstate down 0.055
+wait 0.08
+padstate down 0.055
+wait 0.08
+padstate down 0.055
+wait 0.08
+padstate down 0.055
+wait 0.08
+padstate down 0.055
+wait 0.08
+padstate down 0.055
+wait 0.08
+padstate down 0.055
+wait 0.08
+padstate down 0.055
+wait 0.08
+padstate down 0.055
+wait 0.08
+padstate right 0.055
+wait 0.08
+padstate right 0.055
+wait 0.08
+padstate right 0.055
+wait 0.08
+padstate right 0.06
+wait 0.18
+shot bbs-source-focus
+wait 0.65
+shot bbs-source
+padstate a 0.06
+wait 0.18
+shot bbs-focus
+wait 0.65
+shot bbs
+wait 5.5
+shot bbs-late
+padstate rb 0.055
+wait 0.08
+padstate rb 0.055
+wait 0.08
+padstate down 0.06
+wait 0.18
+shot gt1camaro-focus
+wait 0.65
+shot gt1camaro
+padstate b 0.05
+wait 0.15
+shot leave
+wait 0.7
+shot cancelled
+expect credits 10000
+padstate b 0.05
+wait 0.55
+padstate b 0.05
+wait 0.55
+garage get-in
+expect cars 2
+wait 1
+move 1650 500
+wait 0.15
+click
+wait 1
+move 1300 700
+wait 0.1
+click
+wait 0.6
+move 1140 460
+wait 0.1
+click
+wait 1
+shot twin-load
+wait 0.6
+shot twin
+expect credits 10000

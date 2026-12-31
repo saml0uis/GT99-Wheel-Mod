@@ -1,0 +1,89 @@
+wait 1
+move 1650 500
+wait 0.15
+click
+wait 1
+move 1300 700
+wait 0.1
+click
+wait 0.6
+move 1140 460
+wait 0.1
+click
+wait 1
+shot first
+wait 0.6
+shot original
+padset -
+wait 0.2
+padstate lb 0.06
+wait 0.18
+shot model-focus
+wait 0.65
+shot model
+padstate a 0.06
+wait 0.18
+shot question-focus
+wait 0.65
+shot question
+padstate a 0.06
+wait 0.18
+shot answer-focus
+wait 0.65
+shot answer
+wait 1.68
+shot fitted
+expect credits 8000
+expect cars 2
+padstate b 0.07
+wait 0.65
+padstate b 0.07
+wait 0.65
+padstate b 0.07
+wait 0.65
+wait 1
+move 790 620
+wait 0.18
+click
+wait 0.65
+shot go
+padset -
+wait 0.1
+move 680 750
+wait 0.13
+click
+wait 0.6
+shot endurance
+padstate a 0.07
+wait 0.55
+shot round
+padstate a 0.07
+wait 0.55
+shot pre
+padstate a 0.07
+wait 0.55
+shot go1
+padstate a 0.07
+wait 0.55
+shot go2
+drive-key throttle down
+wait 2.87
+shot side
+wait 3.13
+shot rolling
+wait 1.78
+shot launch
+wait 0.28
+shot crawl
+wait 0.94
+shot speed
+padset lx=23900
+wait 0.23
+shot turn
+wait 0.25
+shot turn2
+wait 0.23
+shot turn3
+padset -
+wait 0.41
+shot exit

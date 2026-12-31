@@ -1,0 +1,19 @@
+tube off
+wait 0.5
+drive gt2-short car gt2-hnsrn
+wait 1
+drive-key hud down
+wait 0.1
+drive-key hud up
+wait 0.1
+shot static
+drive-key throttle down
+wait 5
+shot rolling
+drive-key left down
+wait 0.38
+shot steer
+drive-key left up
+drive-key throttle up
+wait 0.2
+shot coast
