@@ -1,6 +1,10 @@
 # GT Auto Rims 0.2.0-rc.1
 
-A visual wheel shop for Windows x64 GT99 retail 0.9.3. Requires GT2 content, GT99 Mod Manager 0.3.0-rc.1 and its reviewed wheel-shop/3 handler. Download the manager separately.
+A visual wheel shop for Windows x64 GT99 retail 0.9.3. Requires GT2 content, GT99 Mod Manager 0.3.0-rc.1 or 0.3.0-rc.2 and its reviewed wheel-shop/3 handler. Download the manager separately.
+
+[Download Rims](Release/GT99-Rims-0.2.0-rc.1.gtmod) · [ZIP with checksum](Release/GT99-Rims-0.2.0-rc.1.zip) · [SHA-256](Release/GT99-Rims-0.2.0-rc.1.gtmod.sha256)
+
+Use Manager 0.3.0-rc.2 for coexistence with Wings. Rims works independently. Extract the optional ZIP once and keep the .gtmod intact.
 
 ## Install
 

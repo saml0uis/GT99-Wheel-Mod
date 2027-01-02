@@ -15,3 +15,7 @@ The RC manager imported this package over an active standalone private.6 install
 `GT99-Rims-0.2.0-rc.1.gtmod`
 
 SHA-256 `c15d1d9a31eea55863b03b5941cbc4bfa84875aa1160dbdcf5a85b40809cf1ab`
+
+## Manager 0.3.0-rc.2
+
+This repository retains the original reviewed 0.2.0-rc.1 archive byte for byte. The newer Manager supports an independent Wings package and can disable a verified active Rims layer even if the stored archive has gone missing. Import the intact package again for upgrades or refresh. Run `python -B tools/Wrap.py path/to/GT99-Rims-0.2.0-rc.1.gtmod` in a new output folder to make the optional ZIP.

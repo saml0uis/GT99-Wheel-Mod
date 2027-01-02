@@ -42,3 +42,11 @@ __pycache__/
 *.rom
 **/target/
 **/dist/
+
+# Exact approved release files only
+!/Release/
+/Release/*
+!/Release/GT99-Rims-0.2.0-rc.1.gtmod
+!/Release/GT99-Rims-0.2.0-rc.1.gtmod.sha256
+!/Release/GT99-Rims-0.2.0-rc.1.zip
+!/Release/GT99-Rims-0.2.0-rc.1.zip.sha256
