@@ -1,7 +1,7 @@
 {
   "format": "gt99-manager/package-1",
   "id": "gt99.manager.rims",
-  "version": "0.2.0-rc.1",
+  "version": "0.2.0-rc.2",
   "kind": "managed-logic",
   "category": "cosmetic",
   "managerApi": 1,

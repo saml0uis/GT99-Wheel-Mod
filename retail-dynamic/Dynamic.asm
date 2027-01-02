@@ -50,6 +50,28 @@ nativeShop:
 mov dword ptr [rsp+28h],0
 go 01ffc359h
 
+padTo 1024
+oldPurchase:
+mov r10,rcx
+mov r11,rax
+call canPay
+jnz short forbid
+; Stock CarId::from_code and fitted-wheel, price, debit and setup paths.
+add rcx,4
+sub rax,4
+mov r13,rdx
+mov rdx,rax
+mov [rsp+48h],r9
+mov rbp,r8
+db 0e8h
+dd 015c0760h - (wheelBase + ($ - beginWheel) + 4)
+test al,1
+jz short forbid
+mov edi,edx
+go 012d524ah
+forbid:
+go 012d51d0h
+
 ; KEEP_SETUP
 
 padTo 1408

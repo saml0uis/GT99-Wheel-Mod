@@ -1,12 +1,12 @@
-# GT Auto Rims 0.2.0-rc.1
+# GT Auto Rims 0.2.0-rc.2
 
-A visual wheel shop for Windows x64 GT99 retail 0.9.3. Requires GT2 content, GT99 Mod Manager 0.3.0-rc.1 and its reviewed wheel-shop/3 handler. Download the manager separately.
+A visual wheel shop for Windows x64 GT99 retail 0.9.3. Requires GT2 content, GT99 Mod Manager 0.3.0-rc.6 and its reviewed wheel-shop/3 handler. Download the manager separately.
 
 ## Install
 
 1. Close GT99 and back up your saves. Keep the .gtmod intact.
-2. In the manager, select your game.exe. Under Mods, choose Add mod and open GT99-Rims-0.2.0-rc.1.gtmod.
-3. Select GT Auto Rims and choose Enable → Apply. The manager runs the reviewed catalogue compiler and installs the renderer. Setup time depends on installed content.
+2. In the manager, select your game.exe. Under Mods, choose Add mod and open GT99-Rims-0.2.0-rc.2.gtmod.
+3. Select GT Auto Rims and choose Refresh → Apply for an existing install or Enable → Apply for a new one. The manager runs the reviewed catalogue compiler and installs the renderer. Setup time depends on installed content.
 4. Start game.exe normally. Visit GT Auto → Tires & Wheels → Wheels. A set costs 2,000 Cr. Original is free.
 
 ## Upgrade or remove

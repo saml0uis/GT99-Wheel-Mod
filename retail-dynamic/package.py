@@ -34,7 +34,7 @@ for a,to in [(0x113dff8,2304),(0x12f2ccc,2432)]:
     display.append((a-0xc00,struct.pack('<Bi',233,pos+4096+to-a-5).ljust(6,b'\x90').hex()))
 def sha(path):return sha256(path.read_bytes()).hexdigest()
 pkg=wd/'Rims-0.9.3.gtmod'
-manifest=dict(format='gt99-manager/compatibility-1',id='gt99.manager.rims',version='0.2.0-rc.1',
+manifest=dict(format='gt99-manager/compatibility-1',id='gt99.manager.rims',version='0.2.0-rc.2',
     target='windows-0.9.3',requires='gt2',capability='gtauto.rims/3',
     original='21b71d34a7c3946bec9318a795dd2dc41867dbc88dd95f6ed786e3b9b989a599',
     events='c5809cd67deecc6734ea6511f76edf4ebd9979dadaba75f7b636dd8ade9c36d7',

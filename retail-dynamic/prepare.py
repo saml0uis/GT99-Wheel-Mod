@@ -65,7 +65,7 @@ a=a[:a.index('copyRim:')]+'end'
 assert a.endswith('end')
 extra=read(prior/'Extra.asm')
 extra=extra.replace('; The caller supplies a separate table of checked imported car ids.','; Compatibility is checked on the current record by the renderer.')
-extra=extra[:extra.index('padTo 192')]+extra[extra.index('padTo 192'):extra.index('padTo 320')].replace('call permits','call canPay')+extra[extra.index('padTo 320'):]
+extra=replace_span(extra,'padTo 0\n','padTo 320',read(here/'Shop.asm'))
 merged=extra[:extra.index('padTo 704')]+read(here/'Dynamic.asm').replace('; KEEP_SETUP',extra[extra.index('padTo 1216'):])
 emit('Rims.asm',a[:-3].replace('stateBase equ wheelBase + 01000h','stateBase equ wheelBase + 02000h').replace('labelBase equ wheelBase + 02000h','labelBase equ wheelBase + 03000h')+merged+'\nend\n')
 

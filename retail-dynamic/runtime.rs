@@ -32,6 +32,7 @@ fn fit_set(c:&mut Car,t:&mut TexSet)->Option<()>{
 // binaries or dimensions survive the query. Purchase repeats the stamp check.
 fn eligible(id:&str)->bool{
     let Some(title)=title(id) else{return false};
+    if title=="gt2" && cardb::ids::CarId::from_code(&id[4..]).is_none(){return false}
     let dir=root().join("content").join(title);
     let stamp=Ovol::stamp(&dir);
     static CHECKS:OnceLock<Mutex<BTreeMap<String,(String,bool)>>>=OnceLock::new();
@@ -167,7 +168,20 @@ pub unsafe extern "system" fn rim_v3(op:usize,p:usize,q:usize,frame:usize)->u32{
                 if !eligible(id){return None}
                 if op==4{
                     let code=frame as u32;
-                    if !payload(code)?.is_empty(){read_tyres(code)?;}
+                    // Before a debit, prepare the selected design on a throwaway
+                    // recipient using the same day/night path as the race loader.
+                    let corners=payload(code)?;
+                    let tyres=if corners.is_empty(){None}else{Some(read_tyres(code)?)};
+                    let t=title(id)?;
+                    let dir=root().join("content").join(t);
+                    let stamp=Ovol::stamp(&dir);
+                    let v=Volume::open(&dir.join(t)).ok()?;
+                    if v.rebuilt.is_some(){return None}
+                    let mut car=v.read_record::<Car>(&key(id,Kind::Car))?.ok()?;
+                    let mut tex=v.read_record::<TexSet>(&key(id,Kind::TexSet))?.ok()?;
+                    if car.id!=id{return None}
+                    fit(&mut car,&mut tex,code,&corners,tyres.as_deref())?;
+                    if stamp!=Ovol::stamp(&dir){return None}
                 }
                 if op==2{
                     // draw::load_car has read both values and still owns them.
@@ -182,7 +196,13 @@ pub unsafe extern "system" fn rim_v3(op:usize,p:usize,q:usize,frame:usize)->u32{
                         Some(read_tyres(code)?)
                     }else{None};
                     let tex=unsafe{&mut *ptr};
-                    fit(car,tex,code,&corners,tyres.as_deref())?;
+                    // Stage in memory until both sets and their common wheel
+                    // table pass. No partial conversion on failure or unwind.
+                    let mut pending=car.clone();
+                    let mut textures=tex.clone();
+                    fit(&mut pending,&mut textures,code,&corners,tyres.as_deref())?;
+                    *car=pending;
+                    *tex=textures;
                 }
             },
             3=>{
@@ -196,6 +216,39 @@ pub unsafe extern "system" fn rim_v3(op:usize,p:usize,q:usize,frame:usize)->u32{
     #[cfg(probe)] if op!=1 || start.elapsed().as_millis()>0 {eprintln!("rim operation {op} {result} {:?}",start.elapsed())}
     result as u32
 }
+// Retail has one Wheel::parts table for both lighting sets. A body-only
+// attachment may have extended one of the sets before us. Keep the stock
+// prefix intact and put all NEW wheel instances before that unequal tail.
+// Instance/PartFacts stay paired. No mesh, material or donor is replicated.
+fn align_added(c:&mut Car, before:usize, common:usize)->Option<()> {
+    if before==common{return Some(())}
+    let v=&mut c.visual;
+    // A native GT2 setup assigns unlisted tread/hub layers by origin
+    // and level. Only the recipient's original indices are shared there.
+    if v.wheels.iter().all(|w| w.parts.iter().all(|&i| (i as usize)<common)){
+        return Some(())
+    }
+    let n=v.body.parts.len().checked_sub(before)?;
+    let offset=u32::try_from(before.checked_sub(common)?).ok()?;
+    let mut seen=vec![false;n];
+    for wheel in &mut v.wheels {
+        for pi in &mut wheel.parts {
+            if (*pi as usize)<common {continue}
+            let j=(*pi as usize).checked_sub(before)?;
+            let flag=seen.get_mut(j)?;
+            require!(!*flag);
+            *flag=true;
+            *pi=pi.checked_sub(offset)?;
+        }
+    }
+    require!(seen.iter().all(|&b|b));
+    if let Some(d)=&mut c.draw {
+        same!(d.body.parts.len(),v.body.parts.len());
+        d.body.parts[common..].rotate_right(n);
+    }
+    v.body.parts[common..].rotate_right(n);
+    Some(())
+}
 // The retail converter uses a matching night wheel directly. If the night
 // set has body panels only (GT3), it remaps the adapted day wheel instead.
 // Keep both original bodies, their materials, LODs and light tables separate.
@@ -203,13 +256,17 @@ fn fit(car:&mut Car,tex:&mut TexSet,code:u32,corners:&[Vec<u8>],tyres:Option<&[T
     let separate=car.visual.night.as_ref().is_some_and(|n|
         n.parts.iter().any(|p|matches!(p.name.as_str(),"hub"|"rim"|"tyre")));
     if separate {
+        let day=car.visual.body.parts.len();
+        let night=car.visual.night.as_ref()?.parts.len();
+        let common=day.min(night);
         let wheels=car.visual.wheels.clone();
+        require!(wheels.iter().flat_map(|w|&w.parts).all(|&i|(i as usize)<common));
         let v=&mut car.visual;
         std::mem::swap(&mut v.body,v.night.as_mut()?);
         if let Some(d)=car.draw.as_mut() {
             std::mem::swap(&mut d.body,d.night.as_mut()?);
         }
-        let result=bind_set(car,tex,code,corners,tyres);
+        let result=bind_set(car,tex,code,corners,tyres).and_then(|_|align_added(car,night,common));
         let night_wheels=std::mem::replace(&mut car.visual.wheels,wheels);
         let v=&mut car.visual;
         std::mem::swap(&mut v.body,v.night.as_mut()?);
@@ -218,7 +275,21 @@ fn fit(car:&mut Car,tex:&mut TexSet,code:u32,corners:&[Vec<u8>],tyres:Option<&[T
         }
         result?;
         bind_set(car,tex,code,corners,tyres)?;
+        align_added(car,day,common)?;
         require!(car.visual.wheels==night_wheels);
+        // The native night remapper compares names, not corners. Check
+        // each linked part against its actual position as well.
+        for w in &car.visual.wheels {
+            for &i in &w.parts {
+                let a=car.visual.body.parts.get(i as usize)?;
+                let b=car.visual.night.as_ref()?.parts.get(i as usize)?;
+                same!(a.name,b.name);
+                if i as usize>=common {
+                    require!((0..3).all(|j|(a.origin[j]-b.origin[j]).abs()<0.001
+                        && (a.origin[j]-f64::from(w.centre[j])).abs()<0.001));
+                }
+            }
+        }
         return Some(())
     }
     bind_set(car,tex,code,corners,tyres)
